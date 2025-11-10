@@ -1,0 +1,233 @@
+:root {
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-stone-900: hsl(24, 5%, 18%);
+  --clr-stone-600: hsl(30, 10%, 34%);
+  --clr-stone-150: hsl(30, 18%, 87%);
+  --clr-stone-100: hsl(30, 54%, 90%);
+  --clr-brown-800: hsl(14, 45%, 36%);
+  --clr-rose-800: hsl(332, 51%, 32%);
+  --clr-rose-50: hsl(330, 100%, 98%);
+
+  --ff-outfit: "Outfit";
+
+  --fs-900: 2.25rem;
+  --fs-800: 1.95rem;
+  --fs-700: 1.36rem;
+  --fs-400: 1rem;
+
+  --fw-400: 400;
+  --fw-600: 600;
+  --fw-700: 700;
+
+  --list-padding: 1.5rem;
+  --item-padding: 1.27rem;
+
+  --br: 1rem;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-outfit);
+  font-size: var(--fs-400);
+  color: var(--clr-stone-600);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  min-width: 220px;
+  height: auto;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Utility Classes */
+
+.container {
+  max-width: 90rem;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.flow-content > * + * {
+  margin-top: var(--flow-spacer, 0.5rem);
+}
+
+.split {
+  display: flex;
+  justify-content: space-around;
+}
+
+.split > * {
+  flex-basis: 30%;
+}
+
+.xl-space {
+  margin-top: 2rem !important;
+}
+
+/* Typography */
+
+h1,
+h2 {
+  font-family: "Young Serif";
+  font-weight: var(--fw-400);
+}
+
+.page-title {
+  font-size: var(--fs-900);
+  color: black;
+  line-height: 1.1;
+}
+
+.section-title {
+  font-size: var(--fs-800);
+}
+
+.section-title,
+.price {
+  color: var(--clr-brown-800);
+}
+
+.price {
+  font-weight: var(--fw-700);
+}
+
+.prep-time h2 {
+  font-family: inherit;
+  font-size: var(--fs-700);
+  font-weight: var(--fw-600);
+  color: var(--clr-rose-800);
+}
+
+/* General Styling */
+.section {
+  padding: 2rem 0;
+  position: relative;
+}
+
+.section:last-child {
+  padding-bottom: 0;
+}
+
+.section:not(:last-child)::after {
+  content: "";
+  height: 1.5px;
+  background: var(--clr-stone-150);
+  position: absolute;
+  bottom: 0;
+  right: 10%;
+  left: 10%;
+}
+
+/* Components */
+
+.header {
+  --flow-spacer: 1rem;
+}
+
+.prep-time {
+  --flow-spacer: 0.5rem;
+  background-color: var(--clr-rose-50);
+  padding: 1.2rem 1.75rem;
+  border-radius: var(--br);
+}
+
+.prep-time ul,
+.ingredients ul,
+.instructions ol {
+  padding-left: var(--list-padding);
+}
+
+.prep-time li,
+.ingredients li,
+.instructions li {
+  padding-left: var(--item-padding);
+}
+
+.prep-time li::marker {
+  color: var(--clr-rose-800);
+}
+
+.ingredients li::marker,
+.instructions li::marker {
+  color: var(--clr-brown-800);
+}
+
+.instructions li::marker {
+  font-size: var(--fs-600);
+  font-weight: var(--fw-700);
+}
+
+.nutrition {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.split {
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--clr-stone-150);
+}
+
+.split:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+
+.attribution {
+  padding: 1.25rem 1rem;
+  font-size: var(--fs-400);
+  font-weight: var(--fw-600);
+  color: var(--clr-stone-900);
+  text-align: center;
+}
+
+@media (min-width: 30em) {
+  body {
+    margin: 0;
+    background-color: var(--clr-stone-100);
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .recipe {
+    width: 80%;
+    max-width: 45rem;
+    margin: 3rem auto;
+    background-color: var(--clr-white);
+    border-radius: 1rem;
+    padding: 2.25rem;
+  }
+
+  img {
+    border-radius: 1rem;
+  }
+
+  .section:not(:last-child)::after {
+    right: 0;
+    left: 0;
+  }
+}
+
+@media (min-width: 40em) {
+  .recipe {
+    margin: 5rem auto;
+    border-radius: 1.25rem;
+  }
+}
