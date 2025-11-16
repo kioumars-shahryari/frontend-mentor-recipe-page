@@ -227,7 +227,8 @@ h2 {
 
 @media (min-width: 40em) {
   .recipe {
-    margin: 5rem auto;
+    margin: 6rem auto;
     border-radius: 1.25rem;
   }
 }
+
